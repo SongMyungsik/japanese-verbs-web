@@ -112,7 +112,7 @@ class _VerbListScreenState extends State<VerbListScreen> {
                                     crossAxisCount: columns,
                                     mainAxisSpacing: 8,
                                     crossAxisSpacing: 8,
-                                    mainAxisExtent: 88,
+                                    mainAxisExtent: 56,
                                   ),
                               itemCount: verbs.length,
                               itemBuilder: (context, i) => _VerbBox(
@@ -160,35 +160,54 @@ class _VerbBox extends StatelessWidget {
                 right: 8,
                 child: Icon(Icons.star, size: 16, color: colors.foreground),
               ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // 한자 위에 작은 읽기 (눈 아이콘으로 켜고 끈다). 길면 글자를 줄여 한 줄에 둔다.
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Furigana(
-                      text: verb.text,
-                      reading: verb.reading,
-                      showRuby: showReading,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: colors.foreground,
+            // 동사 오른쪽에 뜻을 같은 줄로 놓는다. 폭은 동사 3 : 뜻 2로 나눈다.
+            // 박스 높이의 가운데에 오도록 박스 전체를 채운 뒤 세로 가운데 정렬한다.
+            Positioned.fill(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      // 한자 위에 작은 읽기 (눈 아이콘으로 켜고 끈다). 길면 글자를 줄여 한 줄에 둔다.
+                      Flexible(
+                        flex: 3,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.bottomLeft,
+                          child: Furigana(
+                            text: verb.text,
+                            reading: verb.reading,
+                            showRuby: showReading,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: colors.foreground,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: 8),
+                      // 긴 뜻은 이 칸 안에서만 두 줄까지 쓴다.
+                      Expanded(
+                        flex: 2,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 2),
+                          child: Text(
+                            verb.meaning,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.foreground,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    verb.meaning,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.foreground,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ],
