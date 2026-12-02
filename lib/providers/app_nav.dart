@@ -4,9 +4,10 @@ import 'package:flutter/widgets.dart';
 /// 다른 화면에서도 `context.read<AppNav>().go(AppNav.quiz)`처럼 탭을 옮길 수 있다.
 class AppNav extends ChangeNotifier {
   static const int home = 0; // 홈
-  static const int study = 1; // 학습 (동사 목록·단계별·주제별·JLPT·퀴즈·복습)
-  static const int quiz = 2; // 퀴즈 (퀴즈 설정·퀴즈·복습/오답 노트)
-  static const int about = 3; // 앱 소개
+  static const int formula = 1; // 변형 공식 (1단·5단·불규칙 활용 공식표)
+  static const int study = 2; // 학습 (동사 목록·단계별·주제별·JLPT·퀴즈·복습)
+  static const int quiz = 3; // 퀴즈 (퀴즈 설정·퀴즈·복습/오답 노트)
+  static const int about = 4; // 앱 소개
 
   /// 탭 안에 자체 Navigator가 있는 탭(학습·퀴즈)의 키. 뒤로 가기와 탭 다시 누르기에 쓴다.
   final Map<int, GlobalKey<NavigatorState>> tabNavigatorKeys = {

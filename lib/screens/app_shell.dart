@@ -4,10 +4,11 @@ import 'package:provider/provider.dart';
 
 import '../providers/app_nav.dart';
 import 'about_screen.dart';
+import 'formula_screen.dart';
 import 'home_screen.dart';
 import 'study_screen.dart';
 
-/// 하단 내비게이션: 홈 / 학습 / 퀴즈 / 앱 소개 (홈 화면에서는 숨긴다)
+/// 하단 내비게이션: 홈 / 변형공식 / 학습 / 퀴즈 / 앱 소개 (홈 화면에서는 숨긴다)
 ///
 /// 동사 목록·단계별·주제별·JLPT 학습·복습은 '학습' 탭 안에서 연다.
 /// 동사 활용표는 탭이 아니라 동사를 누르면 그 탭 안에서 열린다.
@@ -38,6 +39,7 @@ class AppShell extends StatelessWidget {
           index: nav.index,
           children: [
             const HomeScreen(),
+            const FormulaScreen(),
             TabNavigator(
               navigatorKey: nav.tabNavigatorKeys[AppNav.study]!,
               root: const StudyMenuScreen(),
@@ -62,6 +64,11 @@ class AppShell extends StatelessWidget {
                     icon: Icon(Icons.home_outlined),
                     selectedIcon: Icon(Icons.home),
                     label: '홈',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.functions_outlined),
+                    selectedIcon: Icon(Icons.functions),
+                    label: '변형공식',
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.school_outlined),
