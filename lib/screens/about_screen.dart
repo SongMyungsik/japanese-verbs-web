@@ -88,6 +88,14 @@ class AboutScreen extends StatelessWidget {
             child: const Column(
               children: [
                 _Step(
+                  icon: Icons.functions,
+                  title: '변형공식',
+                  text:
+                      '1단·5단·불규칙 동사가 활용형마다 어떻게 바뀌는지 공식을 표로 '
+                      '보여 줍니다. 위쪽 탭을 누르거나 좌우로 밀어 그룹을 바꾸고, '
+                      '공식 옆의 예시(食べる·書く 등)로 실제 모양을 확인할 수 있습니다.',
+                ),
+                _Step(
                   icon: Icons.school,
                   title: '학습',
                   text:
